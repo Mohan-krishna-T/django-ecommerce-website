@@ -1,0 +1,80 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Shopping Cart</title>
+
+    <link rel="stylesheet" href="{% static 'store/style.css' %}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h1>My Shopping Cart 🛒</h1>
+        <div>
+            <a href="/">Home</a>
+            <a href="/cart/">Cart</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <h1>Shopping Cart</h1>
+
+        {% if cart_items %}
+
+            {% for item in cart_items %}
+
+                <div class="product-card">
+
+                    <h2>{{ item.product.name }}</h2>
+
+                    <p>Price: ₹{{ item.product.price }}</p>
+
+                    <p>Quantity: {{ item.quantity }}</p>
+
+                    <p>Subtotal: ₹{{ item.subtotal }}</p>
+
+                    <br>
+
+                    <a href="{% url 'decrease_quantity' item.product.id %}">
+                        ➖ Decrease
+                    </a>
+
+                    <a href="{% url 'increase_quantity' item.product.id %}">
+                        ➕ Increase
+                    </a>
+
+                    <br><br>
+
+                    <a href="{% url 'remove_from_cart' item.product.id %}">
+                        🗑️ Remove
+                    </a>
+
+                </div>
+
+                <br>
+
+            {% endfor %}
+
+            <h2>Total: ₹{{ total }}</h2>
+
+        {% else %}
+
+            <div class="product-card">
+                <h2>Your cart is empty!</h2>
+                <p>Add some products to your cart.</p>
+            </div>
+
+        {% endif %}
+
+        <br>
+
+        <a href="/">← Continue Shopping</a>
+
+    </div>
+
+</body>
+</html>

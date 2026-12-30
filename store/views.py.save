@@ -1,0 +1,26 @@
+
+from django.shortcuts import render, get_object_or_404
+from .models import Products
+
+
+def home(request):
+    search = request.GET.get('search', '')
+
+    if search:
+        products = Products.objects.filter(name__icontains=search)
+    else:
+        products = Products.objects.all()
+
+    return render(request, 'store/home.html', {
+        'products': products
+    })
+
+
+def product_detail(request, product_id):
+    product = get_object_or_404(Products, id=product_id)
+
+    return render(request, 'store/product_detail.html', {
+        'product': product
+    })
+python manage.py check
+
