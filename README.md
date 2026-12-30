@@ -66,3 +66,20 @@ Open http://127.0.0.1:8000/ in your browser.
 Mohan Krishna T
 
 GitHub: https://github.com/Mohan-krishna-T
+
+## 📸 Project Screenshots
+
+### 🏠 Homepage
+<p align="center">
+  <img src="screenshots/homepage.png" width="95%" alt="Homepage"/>
+</p>
+
+### 🛍️ Product Page
+<p align="center">
+  <img src="screenshots/product-page.png" width="95%" alt="Product Page"/>
+</p>
+
+### 🛒 Checkout Page
+<p align="center">
+  <img src="screenshots/checkout.png" width="95%" alt="Checkout Page"/>
+</p>
